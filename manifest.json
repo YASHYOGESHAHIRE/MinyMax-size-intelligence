@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Size Assistant",
+  "version": "2.0",
+  "description": "AI-powered size recommendation for online shopping",
+
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting",
+    "sidePanel",
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "*://*.myntra.com/*",
+    "*://*.amazon.in/*",
+    "*://*.flipkart.com/*",
+    "*://*.ajio.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.myntra.com/*",
+        "*://*.amazon.in/*",
+        "*://*.flipkart.com/*",
+        "*://*.ajio.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+
+  "action": {
+    "default_title": "Smart Size Assistant"
+  }
+}
